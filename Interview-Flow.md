@@ -11,7 +11,7 @@ AI 모의 면접의 전체 수명주기를 **면접 준비 → 면접 진행 →
 
 ```mermaid
 flowchart TD
-    A([사용자: 포트폴리오·JD 선택]) --> B["POST /sessions<br/>세션 생성 · 202 ACCEPTED"]
+    A(["사용자: 포트폴리오·JD 선택"]) --> B["POST /sessions<br/>세션 생성 · 202 ACCEPTED"]
     B --> C{{"PREPARING<br/>비동기 preload"}}
     C -->|성공| D["IN_PROGRESS<br/>질문 준비 완료"]
     C -->|실패| CF["PRELOAD_FAILED"]
@@ -21,7 +21,7 @@ flowchart TD
     E -->|이탈/타임아웃| AB["ABANDONED"]
     F --> G{{"비동기 리포트 생성<br/>채점 · 레드플래그 · 카드"}}
     AB --> G
-    G --> H([GET /sessions/{id}/report<br/>리포트 조회])
+    G --> H(["GET /sessions/{id}/report<br/>리포트 조회"])
 
     E -.영상 업로드/합성<br/>병렬 트랙.-> V[["raw.mp4 업로드<br/>→ FFmpeg 합성"]]
 
@@ -149,11 +149,11 @@ sequenceDiagram
 flowchart TD
     IN([답변 제출]) --> M{m4a 포맷 정상?}
     M -->|아니오| E400[400 INVALID_AUDIO_FORMAT]
-    M -->|예| DUP{같은 질문에<br/>답변 이미 존재?}
+    M -->|예| DUP{"같은 질문에<br/>답변 이미 존재?"}
     DUP -->|예| EDUP[409 ANSWER_ALREADY_SUBMITTED]
-    DUP -->|아니오| TERM{종료 신호?<br/>MANUAL/HARD_CAP/BACK_EXIT<br/>또는 wrap-up 답변}
+    DUP -->|아니오| TERM{"종료 신호?<br/>MANUAL/HARD_CAP/BACK_EXIT<br/>또는 wrap-up 답변"}
     TERM -->|예| ENDP[["종료 처리 →<br/>리포트 생성 트리거"]]
-    TERM -->|아니오| T0{turn 0<br/>요약 답변?}
+    TERM -->|아니오| T0{"turn 0<br/>요약 답변?"}
     T0 -->|예| FIRST["STT → 라이브분석<br/>→ 첫 CORE axis 선택"]
     T0 -->|아니오| SKIP{SKIP 턴?}
     SKIP -->|예| SK["분석 생략,<br/>스킵 컨텍스트만 기록"]
